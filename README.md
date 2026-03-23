@@ -76,3 +76,38 @@ npm run build
 
 ### Coordinate System & Occlusion
 The `latLngToVector3` function maps exact GPS coordinates identically to Three.js's internal UV formula. To prevent massive CPU lag from three.js Raycasting (`<Html occlude>`), we built a custom occlusion hook using `Vector3.dot()`. It calculates the dot product between the camera's direction and the marker's localized world position, updating opacity directly on the DOM node to guarantee 60 FPS even with hundreds of DOM elements on screen.
+
+---
+
+## Update
+
+Summit has grown beyond a globe prototype into a more complete mountain exploration experience with progression, discovery, and mobile-focused interaction improvements.
+
+- **Progression systems:** Profiles, favorites, recent views, collections, weekly challenges, recap surfaces, and active titles now give users clearer long-term goals.
+- **Summit detail flow:** Mountain cards now include route/story content, journals, local image-backed memories, compact leaderboard summaries, and cleaner collapsible sections.
+- **Grouped summit interaction:** Nearby peaks can cluster, expand into stacked selections, and temporarily hide conflicting nearby markers during group selection.
+- **Search and discovery:** Search now supports compact elevation filters, set filters, saved peaks, recently viewed mountains, and next-step discovery flows.
+- **Graphics controls:** Brightness, cloud speed, cloud density, cloud opacity, geometry blend, and related view settings now persist across sessions.
+- **Sets and achievements:** Collection exploration, set detail panels, expanded badge tracking, and leaderboard-themed accomplishment surfaces are now part of the app experience.
+- **Mobile polish:** The mobile layout now uses lighter sheets, a cleaner dock, right-aligned top controls, and less obstruction of the globe.
+- **Refactor pass:** Shared UI helpers, leaderboard logic, badge-tracker derivation, and large modal/detail flows have been split into reusable modules and components, and the project now includes a working ESLint configuration.
+
+### Refactor Sprint Summary
+
+- **Sprint 1 - Foundations:** Added shared UI/domain utilities, extracted leaderboard and badge-tracker derivation helpers, and introduced ESLint configuration.
+- **Sprint 2 - UI Extraction:** Moved the badge tracker and selected mountain detail experience into dedicated component files.
+- **Sprint 3 - Logic Cleanup:** Reduced `App.tsx` responsibility by moving dense derived state into focused utility modules.
+- **Sprint 4 - Verification:** Brought both `npx tsc --noEmit` and `npm run lint` to a clean pass.
+
+---
+
+## What's Next
+
+The next phase is focused on polish, readability, and deeper mountain content.
+
+- **Badge refinement:** Replace placeholder accomplishment states with cleaner earned/locked badge presentation and richer detail views.
+- **Collection depth:** Keep improving set progress storytelling, completion moments, and set-to-mountain navigation.
+- **Marker readability:** Continue tuning clustering, label behavior, and highlight rules so the globe stays legible from the default zoomed-out view.
+- **Mountain content:** Expand route, hazard, and story content so each summit feels more distinct and worth revisiting.
+- **Mobile cleanup:** Keep simplifying the collapsed mountain card, search flow, and sheet behavior on phones.
+- **Atmosphere polish:** Continue refining cloud occlusion and nearby cloud motion around mountain selection for a cleaner cinematic effect.
